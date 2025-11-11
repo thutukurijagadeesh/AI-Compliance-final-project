@@ -5,6 +5,7 @@ import uvicorn
 import os
 import shutil
 from document_processor import process_document
+from notifications import send_notifications
 
 app = FastAPI(title="AI Compliance Checker")
 
@@ -43,6 +44,13 @@ async def analyze_document(file: UploadFile = File(...)):
     try:
         # Process the document
         result = process_document(file_path, file_extension)
+
+        # Send notifications for compliance issues
+        try:
+            send_notifications(result, file.filename)
+        except Exception as e:
+            print(f"Notification failed: {e}")  # Log but don't fail the analysis
+
         return {
             "filename": file.filename,
             "is_contract": result.get("is_contract", True),

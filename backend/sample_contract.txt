@@ -1,0 +1,32 @@
+This is a sample contract agreement between Company A and Company B.
+
+1. Parties Involved:
+   - Company A (Data Controller)
+   - Company B (Data Processor)
+
+2. Data Processing Terms:
+   The Processor shall process personal data on behalf of the Controller in accordance with applicable data protection laws.
+
+3. Data Security:
+   Both parties agree to implement appropriate technical and organizational measures to ensure the security of personal data.
+
+4. International Data Transfers:
+   Data may be transferred to countries outside the EU, subject to adequate safeguards.
+
+5. Data Subject Rights:
+   The Controller shall ensure compliance with data subject rights under GDPR.
+
+6. Breach Notification:
+   Any personal data breach must be notified to the Controller within 72 hours.
+
+7. Data Retention:
+   Personal data shall be retained only for as long as necessary for the purposes outlined.
+
+8. Subprocessing:
+   The Processor may engage subprocessors with prior written consent from the Controller.
+
+9. Audit Rights:
+   The Controller shall have the right to audit the Processor's data processing activities.
+
+10. Termination:
+    Upon termination, the Processor shall delete or return all personal data to the Controller.

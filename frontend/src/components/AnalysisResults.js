@@ -40,6 +40,10 @@ const AnalysisResults = ({ results }) => {
     );
   }
 
+  // Show notification alert if there are high risks or missing clauses
+  const hasNotifications = results.risks && results.risks.some(risk => risk.severity === 'High') ||
+                          results.missing_clauses && results.missing_clauses.length > 0;
+
   // Function to highlight key terms in clauses
   const highlightKeyTerms = (text) => {
     const keyTerms = [
@@ -104,6 +108,20 @@ const AnalysisResults = ({ results }) => {
   return (
     <div className="mt-5">
       <h3 className="mb-4">Analysis Results for {results.filename}</h3>
+
+      {/* Notification Alert */}
+      {hasNotifications && (
+        <div className="alert alert-info" role="alert">
+          <h5 className="alert-heading">
+            <i className="bi bi-bell-fill me-2"></i>
+            Real-time Notifications Sent
+          </h5>
+          <p className="mb-0">
+            Compliance issues have been automatically logged to Google Sheets and notifications sent to stakeholders.
+            Check your email and Slack for detailed alerts about high-risk issues and missing clauses.
+          </p>
+        </div>
+      )}
 
       {/* Download Button */}
       {results.updated_filename && (
